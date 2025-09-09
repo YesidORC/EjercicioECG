@@ -71,3 +71,41 @@ class Visita:
         return self.__indice
     def asignarIndice(self,i):
         self.__indice = i
+
+
+class Paciente:
+    def __init__(self):
+        #Atributos de la clase
+        self.__nombre = ''
+        self.__cedula = 0
+        self.__genero = ''
+        #Un paciente tiene muchas visitas, en este ejemplo los trabajamos
+        #como diccionarios
+        self.__visitas = {} # Clave-->fecha, valor-->Visita
+
+    def verNombre(self):
+        return self.__nombre
+    def AsignarNombre(self,n):
+        self.__nombre = n
+
+    def verCedula(self):
+        return self.__cedula
+    def asignarCedula(self,c):
+        self.__cedula = c
+
+    def verGenero(self):
+        return self.__genero
+    def asignarGenero(self,g):
+        self.__genero = g
+
+    def verVisita(self,f):
+        return self.__visitas.get(f)
+    def verListadoVisitas(self):
+        return self.__visitas
+    def ingresarVistas(self,v):
+        self.__visitas[v.verFecha()]=v
+
+    def verificarExiste(self,f):
+        return f in self.__visitas
+    def eliminarVisita(self,f):
+        del self.__visitas[f]    
