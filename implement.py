@@ -23,11 +23,13 @@ def main():
                     f = datetime.datetime(año, mes, dia).strftime("%x")
                     if p.verificarExiste(f) == True:
                         print("Ya existe  visita, ingrese otra porfavor")
+                        continue
                     v = Visita()
                     v.asignarFecha(f)
                     v.asignarRegistro(os.getcwd()+f'/Pacientes_{p.verCedula()}')
                     v.asignarNotas(input("Ingrese Observaciones: "))
                     ind = v.verIndice()
+                    # ind = Indices()
                     ind.asignarPot_A1(validarf("Ingrese a1= "))
                     ind.asignarPot_A2(validarf("Ingrese a2= "))
                     ind.asignarPot_B(validarf("Ingrese b= "))
@@ -41,6 +43,48 @@ def main():
 
         elif valor == 2: #Edición de Paciente
             cedula = validar("Ingrese Cedula")
+            if sis.verificarExiste(cedula) == True:
+                pac = sis.verPac(cedula)
+                opcion = validar("Ingresar parar editar:\n1- Nombre\n2- Cédula\n3- Género\n4- Visita\n5- Salir\n Opción:  ")
+                if opcion == 1:
+                    pac.AsignarNombre(input("Ingrese nuevo nombre: "))
+                elif opcion == 2:
+                    pac.asignarCedula(validar("Ingrese nueva cédula: "))
+                    sis.eliminarPac(cedula)
+                    sis.ingresarPac(pac)
+                elif opcion == 3:
+                    pac.asignarGenero(input("Ingrese nuevo género: "))   
+                elif opcion == 4:
+                    dia = validar("Ingrese dia:")
+                    mes = validar("Ingrese mes:")
+                    año = validar("Ingrese año:")
+                    f = datetime.datetime(año, mes, dia).strftime("%x")
+                    if pac.verificarExiste(f) == True:
+                        visi = pac.verVisita(f)
+                        menu = validar("Ingrese para editar: \n1- Fecha \n2- Registro \n3- Nota \n4- Indice\n 5- Eliminar vista\n Opcion : ")
+                        if menu == 1:
+                            dia = validar("Ingrese nuevo dia: ")
+                            mes = validar("Ingrese nuevo mes: ")
+                            año = validar("Ingrese nuevo año: ")
+                            f = datetime.datetime(año, mes, dia).strftime("%x")
+                            visi.asignarFecha(f)
+                            pac.eliminarVista(f)
+                            pac.asignarVisita(visi)
+                        elif menu == 2:
+                            visi.asignarRegistro(input("Ingrese nueva Registro: ") )
+                        elif menu == 3:
+                            notaExistente = visi.verNotas()
+                            visi.asignarNotas(input("Ingrese nueva Nota complementaria: ")+notaExistente) 
+                        elif menu == 4:
+                            I = visi.verIndice()
+                            I.asignarPot_A1(validarf("a1= "))
+                            I.asignarPot_A2(validarf("a1= "))
+                            I.asignarPot_B(validarf("b= "))
+                            I.asignarPot_G(validarf("g= "))
+                            I.asignarPot_D(validarf("d= "))
+                            I.asignarPot_T(validarf("t= "))
+                        elif menu == 5:
+                            pac.eliminarVisita(visi.verFecha())
 
 
 if __name__ == "__main__":

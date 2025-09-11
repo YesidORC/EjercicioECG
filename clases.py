@@ -127,7 +127,7 @@ class Sistema:
     def eliminarPac(self,c):
         del self.__pacientes[c]
 
-    def recuperaPac(self,c):
+    def verPac(self,c):
         return self.__pacientes[c]
 
     def cargarGuardar(self):
@@ -152,10 +152,4 @@ def validarf(msj):
     return valor
 
 
-
-if __name__ == '__main__':
-    w= Sistema()
-    x= Paciente()
-    g= Visita()
-    w.ingresarPac(x)
-    print("Hola mundo cruel")   
+ 
