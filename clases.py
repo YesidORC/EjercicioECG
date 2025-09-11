@@ -126,6 +126,7 @@ class Sistema:
 
     def eliminarPac(self,c):
         del self.__pacientes[c]
+        return True
 
     def verPac(self,c):
         return self.__pacientes[c]

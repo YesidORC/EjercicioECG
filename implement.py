@@ -86,6 +86,48 @@ def main():
                         elif menu == 5:
                             pac.eliminarVisita(visi.verFecha())
 
+        elif valor == 3: # Elimiar Paciente
+            cedula = validar("Ingrese la cedula: ")
+            if sis.verificarExiste(cedula) == False:
+                print("Paciente no existe ...")
+            else:
+                resultado = sis.eliminarPac(cedula)
+                if resultado:
+                    print("Se borra exitosamente del sistema..👍")
+
+        elif valor ==  4: # Cargar y guardar inforamacion a archivo txt
+            cedula = validar("Ingrese Cedula")
+            if sis.verificarExiste(cedula) == True:
+                p = sis.verPac(cedula)
+                archivo = open(f"Paciente_{p.verNombre()}.txt",'w')
+                archivo.write(p.verNombre()+ "\n" )
+                archivo.write(str(p.verCedula())+ "\n" )
+                archivo.write(p.verGenero()+ "\n" )
+                for i in p.verListadoVisitas():
+                    archivo.write(p.verVisita(i).verFecha()+ "\n" )
+                    archivo.write(p.verVisita(i).verRegistro()+ "\n" )
+                    archivo.write(p.verVisita(i).verNotas()+ "\n" )
+                    ind = p.verVisita(i)
+                    archivo.write(str(ind.verPot_A1())+ "\n" )
+                    archivo.write(str(ind.verPot_A2())+ "\n" )
+                    archivo.write(str(ind.verPot_B()) + "\n" )
+                    archivo.write(str(ind.verPot_D()) + "\n" )
+                    archivo.write(str(ind.verPot_G()) + "\n" )
+                    archivo.write(str(ind.verPot_T()) + "\n") 
+                archivo.close()
+
+        elif valor == 5:
+            cedula = validar("Ingrese Cedula")
+            if sis.verificarExiste(cedula) == True:
+                p = sis.verPac(cedula)
+                cv = len(p.verListadoVisitas())
+                print(f"El paciente {p.verNombre()} tiene {cv} visitas")
+
+        elif valor == 6:
+            break
+
+        else:
+            print("Opción no válida, intentelo nuevamente....")
 
 if __name__ == "__main__":
     main()
