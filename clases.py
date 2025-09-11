@@ -151,3 +151,11 @@ def validarf(msj):
             print("Ingrese un dato numérico...")
     return valor
 
+
+
+if __name__ == '__main__':
+    w= Sistema()
+    x= Paciente()
+    g= Visita()
+    w.ingresarPac(x)
+    print("Hola mundo cruel")   
